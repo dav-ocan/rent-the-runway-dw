@@ -1,0 +1,7 @@
+# Arquitectura
+
+OLTP → ETL → Data Warehouse PostgreSQL/Neon → API FastAPI local → interfaz HTML/CSS/JavaScript en localhost. OLTP, ETL y DW son responsabilidad del equipo y aún no están integrados a esta app. GitHub se usa para control de versiones y VS Code como entorno. La publicación web no es un requisito.
+
+La app demo lee JSON local a través de `DemoRepository`, usa servicios para calcular indicadores y devuelve resultados mediante `/api/v1`. La API solicita al repositorio opciones, agregados y páginas acotadas, no un volcado de tablas; un adaptador SQL podrá implementar esas operaciones sin cambiar las pantallas. El repositorio warehouse falla con 503 de forma controlada: es un punto de integración, no una conexión funcional. `/health` comprueba el proceso y `/ready` la disponibilidad de la fuente. No se crean tablas. El inventario es un snapshot separado de las transacciones. Las series usan Plotly servido localmente, con detalle por año, trimestre, mes o día y alternativa de selección por teclado; las barras usan HTML. Las tarjetas principales permiten abrir conjuntos relacionados en Data Explorer. Los filtros de producto no se aplican a ingresos ni pagos.
+
+La estrategia de respaldo del DW real se encuentra en [RESPALDO_LOCAL_DW.md](RESPALDO_LOCAL_DW.md). Es un plan pendiente y depende de la integración, la autorización del equipo y un destino PostgreSQL local acordado.
