@@ -1,0 +1,89 @@
+                                                                 QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=493.25..493.26 rows=1 width=16) (actual time=2.352..2.353 rows=1 loops=1)
+   Buffers: shared read=106
+   ->  Sort  (cost=472.64..479.51 rows=2748 width=8) (actual time=1.916..2.085 rows=2748 loops=1)
+         Sort Key: o.id_cliente
+         Sort Method: quicksort  Memory: 97kB
+         Buffers: shared read=106
+         ->  Bitmap Heap Scan on hecho_pedido o  (cost=60.45..315.67 rows=2748 width=8) (actual time=0.214..1.308 rows=2748 loops=1)
+               Recheck Cond: ((fecha_creacion >= '2025-01-01'::date) AND (fecha_creacion <= '2025-12-31'::date))
+               Heap Blocks: exact=95
+               Buffers: shared read=103
+               ->  Bitmap Index Scan on idx_pedido_fecha  (cost=0.00..59.76 rows=2748 width=0) (actual time=0.164..0.164 rows=2748 loops=1)
+                     Index Cond: ((fecha_creacion >= '2025-01-01'::date) AND (fecha_creacion <= '2025-12-31'::date))
+                     Buffers: shared read=8
+ Planning:
+   Buffers: shared hit=264 read=55
+ Planning Time: 19.198 ms
+ Execution Time: 2.452 ms
+(17 rows)
+
+                                                                            QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=780.77..782.83 rows=822 width=64) (actual time=12.826..12.829 rows=12 loops=1)
+   Sort Key: (to_char((p.fecha_pago)::timestamp with time zone, 'YYYY-MM'::text))
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared read=339
+   ->  HashAggregate  (cost=726.59..740.98 rows=822 width=64) (actual time=12.723..12.734 rows=12 loops=1)
+         Group Key: to_char((p.fecha_pago)::timestamp with time zone, 'YYYY-MM'::text)
+         Batches: 1  Memory Usage: 49kB
+         Buffers: shared read=336
+         ->  Bitmap Heap Scan on hecho_pago p  (cost=394.42..719.28 rows=1463 width=37) (actual time=6.478..11.462 rows=3213 loops=1)
+               Recheck Cond: ((fecha_pago >= '2025-01-01'::date) AND (fecha_pago <= '2025-12-31'::date))
+               Filter: ((monto_reconocido IS NOT NULL) AND ((ANY (id_pedido = (hashed SubPlan 1).col1)) OR (id_pedido IS NULL)) AND (estado = 'completado'::text))
+               Rows Removed by Filter: 362
+               Heap Blocks: exact=110
+               Buffers: shared read=336
+               ->  Bitmap Index Scan on idx_pago_fecha  (cost=0.00..80.06 rows=3577 width=0) (actual time=0.219..0.219 rows=3575 loops=1)
+                     Index Cond: ((fecha_pago >= '2025-01-01'::date) AND (fecha_pago <= '2025-12-31'::date))
+                     Buffers: shared read=12
+               SubPlan 1
+                 ->  Seq Scan on hecho_pedido o  (cost=0.00..294.00 rows=8000 width=8) (actual time=0.030..2.468 rows=8000 loops=1)
+                       Buffers: shared read=214
+ Planning:
+   Buffers: shared hit=46 read=23
+ Planning Time: 5.126 ms
+ Execution Time: 13.154 ms
+(24 rows)
+
+                                                                             QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1025.50..1025.52 rows=10 width=30) (actual time=15.831..15.838 rows=10 loops=1)
+   Buffers: shared read=520
+   ->  Sort  (cost=1025.50..1025.57 rows=30 width=30) (actual time=15.830..15.835 rows=10 loops=1)
+         Sort Key: (count(*)) DESC, pr.disenador
+         Sort Method: top-N heapsort  Memory: 26kB
+         Buffers: shared read=520
+         ->  HashAggregate  (cost=1024.55..1024.85 rows=30 width=30) (actual time=15.766..15.776 rows=30 loops=1)
+               Group Key: pr.disenador
+               Batches: 1  Memory Usage: 24kB
+               Buffers: shared read=520
+               ->  Hash Join  (cost=371.52..997.07 rows=5496 width=22) (actual time=3.118..13.892 rows=5496 loops=1)
+                     Hash Cond: (l.id_talla = pr.id_talla)
+                     Buffers: shared read=520
+                     ->  Hash Join  (cost=350.02..961.04 rows=5496 width=8) (actual time=2.734..11.927 rows=5496 loops=1)
+                           Hash Cond: (l.id_pedido = o.id_pedido)
+                           Buffers: shared read=512
+                           ->  Seq Scan on hecho_linea_pedido l  (cost=0.00..569.00 rows=16000 width=16) (actual time=0.061..5.337 rows=16000 loops=1)
+                                 Buffers: shared read=409
+                           ->  Hash  (cost=315.67..315.67 rows=2748 width=8) (actual time=2.522..2.524 rows=2748 loops=1)
+                                 Buckets: 4096  Batches: 1  Memory Usage: 140kB
+                                 Buffers: shared read=103
+                                 ->  Bitmap Heap Scan on hecho_pedido o  (cost=60.45..315.67 rows=2748 width=8) (actual time=0.244..1.809 rows=2748 loops=1)
+                                       Recheck Cond: ((fecha_creacion >= '2025-01-01'::date) AND (fecha_creacion <= '2025-12-31'::date))
+                                       Heap Blocks: exact=95
+                                       Buffers: shared read=103
+                                       ->  Bitmap Index Scan on idx_pedido_fecha  (cost=0.00..59.76 rows=2748 width=0) (actual time=0.187..0.188 rows=2748 loops=1)
+                                             Index Cond: ((fecha_creacion >= '2025-01-01'::date) AND (fecha_creacion <= '2025-12-31'::date))
+                                             Buffers: shared read=8
+                     ->  Hash  (cost=14.00..14.00 rows=600 width=30) (actual time=0.361..0.361 rows=600 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 46kB
+                           Buffers: shared read=8
+                           ->  Seq Scan on dim_prenda pr  (cost=0.00..14.00 rows=600 width=30) (actual time=0.044..0.211 rows=600 loops=1)
+                                 Buffers: shared read=8
+ Planning:
+   Buffers: shared hit=75 read=39
+ Planning Time: 10.933 ms
+ Execution Time: 16.065 ms
+(37 rows)

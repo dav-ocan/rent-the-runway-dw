@@ -1,0 +1,19 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+*.dump
+*.backup
+backups/
+pgdata/
+postgres_data/
+.kettle/
+*.tmp
+# Informes personales: conservar localmente.
+docs/INFORME_INDIVIDUAL_BASE.md
+docs/EXPOSICION_Y_EVIDENCIAS.md

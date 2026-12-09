@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pages[page][1] }} · RTR Analytics</title>
+<link rel="stylesheet" href="{{ url_for('static', path='/css/tokens.css') }}"><link rel="stylesheet" href="{{ url_for('static', path='/css/base.css') }}">
+<script defer src="/assets/plotly.min.js"></script><script type="module" src="{{ url_for('static', path='/js/dashboard.js') }}"></script></head>
+<body data-page="{{ page }}" data-mode="{{ data_mode }}">
+<header class="masthead"><a href="/" class="brand">RTR<span> / </span>ANALYTICS</a><span class="edition">FASHION. DATA. INTELLIGENCE.</span><span class="source">{{ 'DEMO DATA' if data_mode == 'demo' else 'PROJECT DATA WAREHOUSE' }}</span></header>
+<nav aria-label="Módulos" class="nav">{% for key, item in pages.items() %}<a href="{{ item[0] }}" data-nav {% if key == page %}aria-current="page"{% endif %}><span>0{{ loop.index }}</span> {{ item[1] }}</a>{% endfor %}</nav>
+<main>{% block content %}{% endblock %}</main>
+<footer><span>RENT THE RUNWAY / ANALYTICS EDITION</span><span>PROYECTO ACADÉMICO · UEES</span></footer></body></html>

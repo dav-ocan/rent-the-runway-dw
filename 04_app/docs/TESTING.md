@@ -1,0 +1,9 @@
+# Pruebas
+
+Ejecutar `python -m pytest -q` desde `04_app` con el entorno virtual. Las pruebas cubren rutas, filtros, paginación, selección y exportación de columnas, integridad demo, ingresos, reembolsos, período vacío y fallo del warehouse sin sustitución silenciosa. También se verificaron filtros y selección de columnas en navegador y se revisó la portada a 390 px. Pendientes: validación del contrato warehouse, SQL real y revisión completa de accesibilidad y de todas las pantallas en móvil. No interpretar `/health` como prueba de conexión del DW: usar `/ready`.
+
+Verificación adicional: el repositorio recibe desplazamiento y límite para el explorador; las series de clientes dividen el total por período entre primera observación y observados previamente. En navegador se revisaron esas series y la opción de explorar con teclado, además de las cabeceras de inventario y explorador a 390 px. Esto no equivale a una auditoría integral de accesibilidad ni a pruebas de integración SQL.
+
+Revisión adicional: se recorrieron los seis módulos en escritorio y a 390 × 844, comprobando carga de sus contenidos y ausencia de desbordamiento horizontal del documento. Se probó el filtro por diseñador, su permanencia al navegar, el botón Restablecer y un período fuera de cobertura; se corrigió un error del botón y se comprobó de nuevo. Se verificó un paso de navegación mediante Tab y la consola de la sesión corregida, sin errores observados. Esto no sustituye una auditoría completa de accesibilidad ni una revisión exhaustiva de todas las combinaciones de filtros.
+
+Los escenarios `tests/test_validation_scenarios.py` comprueban pagos de $100 y $150, reembolso de $20, pago pendiente excluido, 2 pedidos, 3 líneas, 1 cliente, ticket de $115, inventario 2/4, filtro incompatible, inventario vacío y falta de cobertura. Los casos para SQL real se documentan en `PLAN_VALIDACION_DW.md` y siguen pendientes del DW.
