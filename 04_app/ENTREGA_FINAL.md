@@ -85,4 +85,4 @@ Si `createdb` indica que el nombre existe, detenerse y elegir otro; nunca restau
 - D. Aplicación: `app/`, `requirements*.txt`, documentación, pruebas y capturas; `.env.example` sin credenciales.
 - El índice de capturas está en [CAPTURAS_ENTREGA](docs/CAPTURAS_ENTREGA.md). Los informes individuales son privados y no se incluyen.
 
-No incluir `.env`, `.venv`, clúster físico PostgreSQL, contraseñas, logs privados ni copias innecesarias. El repositorio sigue en `david-app` con cambios sin commit y no se hizo push ni merge. Conservar `04_app/data_pipeline` y `04_app/dw_extension` hasta acordar con el equipo su incorporación; no reemplazar `02_data_warehouse` ni `03_etl` unilateralmente.
+No incluir `.env`, `.venv`, clúster físico PostgreSQL, contraseñas, logs privados ni copias innecesarias. La implementación se publicó en `david-app` mediante los commits `61e5380`, `3bc6472` y `898ecc7`; la integración en `main` se gestiona mediante revisión del Pull Request. Conservar `04_app/data_pipeline` y `04_app/dw_extension` hasta acordar con el equipo su incorporación; no reemplazar `02_data_warehouse` ni `03_etl` unilateralmente.
